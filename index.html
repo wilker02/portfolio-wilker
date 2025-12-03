@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio - Fundamentos da Programação Web</title>
+    <!-- 
+        O projeto utiliza apenas HTML5, CSS3 puro (sem frameworks) e JavaScript puro,
+        conforme as regras da atividade.
+    -->
+    <style>
+        /* Variáveis CSS para o tema Claro/Escuro */
+        :root {
+            --cor-principal: #007BFF;
+            --cor-secundaria: #6c757d;
+            --fundo-claro: #f8f9fa;
+            --texto-claro: #212529;
+            --fundo-escuro: #343a40;
+            --texto-escuro: #f8f9fa;
+            --fundo-secao: #ffffff;
+            --sombra-card: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+            /* Tema Padrão (Claro) */
+            --fundo-corpo: var(--fundo-claro);
+            --cor-texto: var(--texto-claro);
+            --cor-cabecalho: var(--cor-principal);
+            --cor-fundo-cabecalho: var(--fundo-secao);
+            --cor-link: var(--cor-principal);
+            --cor-hover: #0056b3;
+            --cor-card: var(--fundo-secao);
+            --cor-borda: #dee2e6;
+        }
+
+        /* Tema Escuro ativado pela classe 'dark-theme' no <body> */
+        body.dark-theme {
+            --fundo-corpo: var(--fundo-escuro);
+            --cor-texto: var(--texto-escuro);
+            --cor-cabecalho: #17a2b8; /* Outra cor principal para contraste */
+            --cor-fundo-cabecalho: #495057;
+            --cor-link: #adb5bd;
+            --cor-hover: #ffffff;
+            --cor-card: #495057;
+            --cor-borda: #6c757d;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Estilos Globais e Reset Simples */
+        /* ---------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--fundo-corpo);
+            color: var(--cor-texto);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Menu de Navegação (Fixo) */
+        /* ---------------------------------------------------- */
+        .header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--cor-fundo-cabecalho);
+            border-bottom: 1px solid var(--cor-borda);
+            z-index: 1000;
+            box-shadow: var(--sombra-card);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            color: var(--cor-cabecalho);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cor-link);
+            border-bottom: 2px solid var(--cor-link);
+        }
+
+        /* Estilo para o botão de tema */
+        #theme-toggle {
+            background: none;
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-texto);
+            padding: 0.5rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        #theme-toggle:hover {
+            background-color: var(--cor-cabecalho);
+            color: var(--fundo-claro);
+            border-color: var(--cor-cabecalho);
+        }
+
+        /* Menu Hamburguer para mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--cor-texto);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Layout Principal e Seções */
+        /* ---------------------------------------------------- */
+
+        /* Adiciona padding para evitar que o conteúdo fique atrás do menu fixo */
+        main {
+            padding-top: 5rem; 
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--cor-borda);
+            scroll-margin-top: 5rem; /* Para âncoras não ficarem atrás do menu fixo */
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--cor-principal);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Estilos de Card/Conteúdo */
+        /* ---------------------------------------------------- */
+        .card {
+            background-color: var(--cor-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--sombra-card);
+            margin-bottom: 2rem;
+            transition: background-color 0.3s;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--cor-principal);
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--cor-cabecalho);
+        }
+
+        /* Listas de Formação e Hobbies */
+        .list-group {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--cor-borda);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Para garantir que o conteúdo não quebre em mobile */
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item strong {
+            color: var(--cor-principal);
+        }
+
+        .portfolio-grid {
+            /* Ajustado para 2 colunas, já que só restam 2 projetos fixos */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item h3 {
+            color: var(--cor-cabecalho);
+            margin-top: 0;
+        }
+
+        .portfolio-item a {
+            color: var(--cor-link);
+            text-decoration: none;
+            font-weight: bold;
+            display: block; /* Garante que o link ocupe toda a largura */
+            margin-top: 1rem;
+        }
+
+        .portfolio-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Formulário de Contato */
+        /* ---------------------------------------------------- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            background-color: var(--cor-card);
+            color: var(--cor-texto);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--cor-principal);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--cor-principal);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--cor-hover);
+        }
+
+        .error-message {
+            color: #dc3545; /* Vermelho padrão para erro */
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            display: none; /* Escondido por padrão */
+        }
+
+        /* ---------------------------------------------------- */
+        /* Modal de Confirmação (Simulação de Envio) */
+        /* ---------------------------------------------------- */
+        .modal {
+            /* O modal fica fixo sobre toda a tela */
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4); /* Fundo escuro transparente */
+        }
+
+        .modal-content {
+            background-color: var(--cor-card);
+            margin: 15% auto; /* 15% do topo e centralizado */
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .modal-content h3 {
+            color: var(--cor-principal);
+            margin-bottom: 1rem;
+        }
+
+        .close-btn {
+            color: var(--cor-secundaria);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--cor-texto);
+            text-decoration: none;
+        }
+
+        /* ---------------------------------------------------- */
+        /* Estilos Responsivos (Mobile First) */
+        /* ---------------------------------------------------- */
+
+        /* Para telas menores que 768px (tablets e celulares) */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            /* Esconde os links no modo mobile por padrão */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 5rem; /* Abaixo do header */
+                left: 0;
+                background-color: var(--cor-fundo-cabecalho);
+                border-top: 1px solid var(--cor-borda);
+                padding: 1rem 0;
+            }
+
+            /* Mostra os links quando a classe 'active' é adicionada via JS */
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.75rem 0;
+                border-bottom: none;
+                width: 100%;
+            }
+            
+            /* Mostra o ícone do menu hamburguer */
+            .menu-toggle {
+                display: flex;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-img {
+                margin-bottom: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .list-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .list-item > div {
+                margin-bottom: 0.5rem;
+            }
+            .list-item strong {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+
+    <!-- 
+        HEADER - Menu de Navegação Fixo
+        O menu interliga as 4 seções principais (Single Page Website - navegação por âncoras).
+    -->
+    <header class="header">
+        <div class="navbar">
+            <div class="logo"><a href="#home">Portfólio de WILKER FONSECA</a></div>
+            
+            <!-- Botão de tema -->
+            <button id="theme-toggle">☀️ Mudar Tema</button>
+
+            <!-- Menu Hamburguer para Mobile -->
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- Links de Navegação -->
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#sobre-mim">Sobre Mim</a></li>
+                    <li><a href="#formacao">Formação</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- 
+            SEÇÃO 1: SOBRE MIM 
+            Informações pessoais, apresentação e hobbies.
+        -->
+        <section id="sobre-mim" class="section">
+            <div class="container">
+                <h2>Sobre Mim</h2>
+                <div class="card">
+                    <div class="profile-header">
+                        <!-- Imagem de Perfil (usando um placeholder como sugestão) -->
+                        <img src="https://placehold.co/150x150/007BFF/ffffff?text=WF" alt="Foto de Perfil" class="profile-img">
+                        <div class="profile-info">
+                            <!-- NOME COMPLETO: WILKER FONSECA MARTINIANO DA SILVA JUNIOR -->
+                            <h1>WILKER FONSECA MARTINIANO DA SILVA JUNIOR</h1>
+                            <p>Estudante de Ciência de Dados, Desenvolvedor Web em Formação e Entusiasta de Tecnologia.</p>
+                        </div>
+                    </div>
+                    <p>
+                        Olá! Sou Wilker Fonseca, atualmente aprofundando meus conhecimentos em Ciência de Dados.
+                        Esta página é meu portfólio online, desenvolvido como atividade prática para a disciplina
+                        de Fundamentos da Programação Web. Tenho paixão por criar soluções web elegantes
+                        e funcionais, aplicando conceitos de HTML5, CSS3 puro e JavaScript.
+                    </p>
+                    <h3 style="margin-top: 1.5rem; color: var(--cor-principal);">Meus Hobbies</h3>
+                    <ul class="list-group">
+                        <li class="list-item"><span>Leitura de Ficção Científica</span></li>
+                        <li class="list-item"><span>Jogos Estratégicos</span></li>
+                        <!-- HOBBY: ADICIONADO ACADEMIA -->
+                        <li class="list-item"><span>Treinos na Academia</span></li> 
+                        <li class="list-item"><span>Aprender novas tecnologias</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            SEÇÃO 2: FORMAÇÃO 
+            Cursos, idiomas e formação educacional.
+        -->
+        <section id="formacao" class="section">
+            <div class="container">
+                <h2>Formação</h2>
+                <div class="card">
+                    <ul class="list-group">
+                        <!-- FORMAÇÃO: CIÊNCIA DE DADOS EM ANDAMENTO -->
+                        <li class="list-item">
+                            <div>
+                                <strong>Ciência de Dados</strong>
+                                <p>UNINTER - Conclusão Prevista: 07/2027</p>
+                            </div>
+                            <span>Superior Tecnólogo</span>
+                        </li>
+                        
+                        <!-- FORMAÇÃO: CIÊNCIAS CONTÁBEIS CONCLUÍDA -->
+                        <li class="list-item">
+                            <div>
+                                <strong>Ciências Contábeis</strong>
+                                <p>Joaquim Nabuco - Concluído em 01/2020</p>
+                            </div>
+                            <span>Bacharelado</span>
+                        </li>
+                        
+                        <!-- CURSO: FIAP - Coding e Tech Journey -->
+                        <li class="list-item">
+                            <div>
+                                <strong>Coding e Tech Journey</strong>
+                                <p>FIAP - Concluído em 01/01/2025</p>
+                            </div>
+                            <span>Certificado/Especialização</span>
+                        </li>
+                        
+                        <!-- Idiomas mantido como exemplo -->
+                        <li class="list-item">
+                            <div>
+                                <strong>Idioma: Inglês</strong>
+                            </div>
+                            <span>Avançado/Fluente</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            SEÇÃO 3: PORTFÓLIO 
+            Links para trabalhos já realizados (Projetos do GitHub).
+        -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <h2>Portfólio</h2>
+                <div class="portfolio-grid">
+                    
+                    <!-- Item de Portfólio 1: Projeto Pandas -->
+                    <div class="card portfolio-item">
+                        <h3>Análise Exploratória de Dados com Pandas</h3>
+                        <p>Este projeto realiza uma análise exploratória de dados utilizando a biblioteca Pandas no ambiente Google Colab. O objetivo é demonstrar técnicas de manipulação e visualização de dados para extrair insights significativos sobre matérias-primas.</p>
+                        <a href="https://github.com/wilker02/Projeto-Pandas" target="_blank">Ver no GitHub (Projeto Pandas)</a>
+                    </div>
+
+                    <!-- Item de Portfólio 2: Azure Language Sentiment Analysis -->
+                    <div class="card portfolio-item">
+                        <h3>Análise de Sentimento com Azure AI</h3>
+                        <p>Este repositório documenta um teste realizado usando o Azure AI Language Studio, com o objetivo de realizar análise de sentimento sobre uma avaliação de hotel escrita em inglês.</p>
+                        <a href="https://github.com/wilker02/azure-language-sentiment-analysis" target="_blank">Ver no GitHub (Azure AI)</a>
+                    </div>
+                    
+                    <!-- Item de Portfólio 3 (Landing Page) foi removido conforme solicitado. -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            SEÇÃO 4: CONTATO 
+            Formulário com validação OBRIGATÓRIA em JavaScript e simulação de envio.
+        -->
+        <section id="contato" class="section">
+            <div class="container">
+                <h2>Contato</h2>
+                <div class="card">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required>
+                            <!-- Mensagem de erro que será preenchida/exibida pelo JavaScript -->
+                            <p id="error-nome" class="error-message">Por favor, preencha seu nome.</p> 
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                            <p id="error-email" class="error-message">Por favor, insira um e-mail válido (ex: usuario@dominio.com).</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                            <p id="error-mensagem" class="error-message">Por favor, preencha sua mensagem.</p>
+                        </div>
+
+                        <!-- Texto do botão de Contato ajustado, removendo (Simulação) -->
+                        <button type="submit" class="btn-submit">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+        MODAL DE CONFIRMAÇÃO (Caixa modal customizada)
+        Substitui o uso de 'alert()' para informar o sucesso do envio.
+    -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h3>Sucesso!</h3>
+            <p>Mensagem enviada com sucesso! Em breve entrarei em contato.</p>
+        </div>
+    </div>
+
+
+    <script>
+        // ************************************************************
+        // JAVASCRIPT OBRIGATÓRIO PARA INTERAÇÃO/VALIDAÇÃO
+        // ************************************************************
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.getElementById('nav-links');
+            const form = document.getElementById('contact-form');
+            const modal = document.getElementById('success-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            /*
+            * 1. Lógica de Alternância de Tema (Claro/Escuro)
+            * Requisito: Permita ao usuário alternar entre tema claro e escuro.
+            */
+            // Função para alternar entre temas
+            function toggleTheme() {
+                // Alterna a classe 'dark-theme' no corpo do documento
+                const isDark = body.classList.toggle('dark-theme'); 
+                
+                // Salva a preferência do usuário no localStorage (para persistência)
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+                // Atualiza o texto do botão
+                themeToggle.innerHTML = isDark ? '🌙 Mudar Tema' : '☀️ Mudar Tema';
+            }
+
+            // Aplica o tema salvo ou o padrão ao carregar
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.innerHTML = '🌙 Mudar Tema';
+            } else {
+                body.classList.remove('dark-theme');
+                themeToggle.innerHTML = '☀️ Mudar Tema';
+            }
+
+            // Event Listener para o botão de alternância
+            themeToggle.addEventListener('click', toggleTheme);
+
+
+            /*
+            * 2. Lógica para Menu Responsivo
+            * Requisito: Menu dinâmico (aparece/desaparece em dispositivos móveis).
+            */
+            mobileMenu.addEventListener('click', () => {
+                // Alterna a classe 'active' para mostrar/esconder os links
+                navLinks.classList.toggle('active'); 
+                // Fecha o menu se um link for clicado (útil para Single Page)
+                navLinks.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                    });
+                });
+            });
+
+
+            /*
+            * 3. Validação e Simulação de Envio do Formulário de Contato
+            * Requisito: Validação obrigatória e simulação de envio (modal customizado).
+            */
+
+            // Função de validação de e-mail (Regex simples)
+            function isValidEmail(email) {
+                // Expressão regular para verificar o formato básico do e-mail
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+                return regex.test(email);
+            }
+
+            // Função para mostrar mensagem de erro
+            function displayError(field, message) {
+                const errorElement = document.getElementById(`error-${field}`);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+
+            // Função para esconder mensagem de erro
+            function hideError(field) {
+                const errorElement = document.getElementById(`error-${field}`);
+                errorElement.style.display = 'none';
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Impede o envio padrão do formulário (simulação)
+
+                let isFormValid = true;
+                const nome = document.getElementById('nome').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const mensagem = document.getElementById('mensagem').value.trim();
+
+                // Validação do Nome
+                if (nome === "") {
+                    displayError('nome', 'Por favor, preencha seu nome.');
+                    isFormValid = false;
+                } else {
+                    hideError('nome');
+                }
+
+                // Validação do E-mail
+                if (email === "") {
+                    displayError('email', 'Por favor, preencha seu e-mail.');
+                    isFormValid = false;
+                } else if (!isValidEmail(email)) {
+                    displayError('email', 'O e-mail informado não é válido.');
+                    isFormValid = false;
+                } else {
+                    hideError('email');
+                }
+
+                // Validação da Mensagem
+                if (mensagem === "") {
+                    displayError('mensagem', 'Por favor, preencha sua mensagem.');
+                    isFormValid = false;
+                } else {
+                    hideError('mensagem');
+                }
+
+                // Se o formulário for válido, simula o envio
+                if (isFormValid) {
+                    // Simulação do Envio
+                    
+                    // 1. Limpa os campos do formulário
+                    form.reset(); 
+
+                    // 2. Exibe a caixa modal de confirmação
+                    modal.style.display = 'block';
+
+                    // Aqui você colocaria a lógica de envio real (ex: fetch() para um backend),
+                    // mas para a atividade, a simulação e o modal já atendem ao requisito.
+
+                }
+            });
+
+            /* * 4. Lógica para Fechar o Modal
+            */
+
+            // Fechar ao clicar no botão 'x'
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            // Fechar ao clicar fora do modal
+            window.addEventListener('click', (event) => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
